@@ -33,13 +33,9 @@ export class ParentFolder extends Rule {
                 if (parentFolder !== "JSON") this.report(`.json files should be in the "JSON" folder.`);
                 break;
             case ".svg": {
-                let parent = file;
-                while (parent && parent.base !== "img") {
-                    parent = pathMod.parse(parent.dir);
-                }
-
-                if (!parent) {
-                    this.report(`.svg files should be in a folder that's inside the "img" folder.`);
+                const parent = file.dir.replace(/\\/g, "/").split("/");
+                if (!parent.includes("img")) {
+                    this.report(`.svg files should be in a folder that's inside an "img" folder.`);
                 }
                 break;
             }
