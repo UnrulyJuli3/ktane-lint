@@ -1,6 +1,8 @@
 export interface KtaneModule {
+    readonly ModuleID: string | null;
     readonly Name: string;
     readonly FileName: string;
+    readonly Symbol?: string;
 }
 
 interface KtaneResponse {

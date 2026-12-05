@@ -8,10 +8,13 @@ import { GraphicsFolder } from "./graphicsFolder.js";
 import { HeadTag } from "./headTag.js";
 import { HTMLHeadBody } from "./htmlHeadBody.js";
 import { ImageInSVG } from "./imageInSVG.js";
-import { InvalidDate } from "./json/invalidDate.js";
+import { Duplicate } from "./json/duplicate.js";
 import { InvalidJSON } from "./json/invalidJson.js";
 import { InvalidOption } from "./json/invalidOption.js";
+import { JSONDate } from "./json/jsonDate.js";
 import { JSONSpelling } from "./json/jsonSpelling.js";
+import { SortKey } from "./json/sortKey.js";
+import { SteamID } from "./json/steamId.js";
 import { MinifySVG } from "./minifySVG.js";
 import { NoManualContent } from "./noManualContent.js";
 import { NoTabs } from "./noTabs.js";
@@ -45,10 +48,13 @@ export const singleFileRules: readonly Rule[] = [
     new TranslatedFileName(),
     new TwoIndentJSON(),
     new W3CValidator(),
-    new InvalidDate(),
     new InvalidJSON(),
     new InvalidOption(),
+    new JSONDate(),
     new JSONSpelling(),
+    new Duplicate(),
+    new SortKey(),
+    new SteamID(),
 ];
 
 export const allRules: readonly Rule[] = [

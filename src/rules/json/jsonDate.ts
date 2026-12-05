@@ -5,9 +5,9 @@ const schema = z.object({
     Published: z.iso.date().optional(),
 });
 
-export class InvalidDate extends JSONRule {
+export class JSONDate extends JSONRule {
     constructor() {
-        super("InvalidDate");
+        super("JSONDate");
     }
 
     protected lintJson(data: any) {

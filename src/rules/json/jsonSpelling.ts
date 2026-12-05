@@ -4,6 +4,10 @@ import { JSONRule } from "./jsonRule.js";
 
 const schema = z.object({
     Description: z.string().optional(),
+    Descriptions: z.array(z.object({
+        Description: z.string(),
+        Language: z.string(),
+    })).optional(),
 });
 
 export class JSONSpelling extends JSONRule {
@@ -13,8 +17,20 @@ export class JSONSpelling extends JSONRule {
 
     protected lintJson(data: any) {
         const result = schema.safeParse(data);
-        if (!result.success || !result.data.Description) return;
+        if (!result.success) return;
 
-        checkSpelling(result.data.Description, text => this.report(text));
+        const { Description, Descriptions } = result.data;
+
+        if (Description) {
+            checkSpelling(Description, text => this.report(text));
+        }
+
+        if (Descriptions) {
+            for (const item of Descriptions) {
+                if (item.Language === "English") {
+                    checkSpelling(item.Description, text => this.report(text));
+                }
+            }
+        }
     }
 }

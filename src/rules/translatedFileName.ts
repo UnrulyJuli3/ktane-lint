@@ -15,7 +15,7 @@ export class TranslatedFileName extends Rule {
         const moduleName = name.match(/^(.+) translated/)?.[1];
         if (!moduleName) return;
 
-        if (repo.modules && repo.modules?.some(mod => (mod.FileName ?? mod.Name) === moduleName)) {
+        if (repo.modules && repo.modules.some(mod => (mod.FileName ?? mod.Name) === moduleName)) {
             this.report(`No original module named "${moduleName}" found.`);
         }
 

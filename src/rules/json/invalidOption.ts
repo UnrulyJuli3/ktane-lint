@@ -8,6 +8,7 @@ const schema = z.object({
     DefuserDifficulty: z.enum(["Trivial", "VeryEasy", "Easy", "Medium", "Hard", "VeryHard", "Extreme"]).optional(),
     ExpertDifficulty: z.enum(["Trivial", "VeryEasy", "Easy", "Medium", "Hard", "VeryHard", "Extreme"]).optional(),
     RuleSeedSupport: z.enum(["NotSupported", "Supported"]).optional(),
+    BossStatus: z.enum(["NotABoss", "SemiBoss", "FullBoss"]).optional(),
     MysteryModule: z.enum(["NoConflict", "MustNotBeHidden", "MustNotBeKey", "MustNotBeHiddenOrKey", "RequiresAutoSolve"]).optional(),
 });
 
